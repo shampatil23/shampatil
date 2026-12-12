@@ -1,0 +1,32 @@
+{
+  "rules": {
+    "portfolio": {
+      ".read": true,
+      ".write": "auth != null && auth.token.admin === true"
+    },
+    "contactMessages": {
+      ".read": "auth != null && auth.token.admin === true",
+      "$messageId": {
+        ".write": "!data.exists() && newData.hasChildren(['name', 'email', 'subject', 'message', 'createdAt'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 120"
+        },
+        "email": {
+          ".validate": "newData.isString() && newData.val().matches(/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/) && newData.val().length <= 200"
+        },
+        "subject": {
+          ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 200"
+        },
+        "message": {
+          ".validate": "newData.isString() && newData.val().length >= 10 && newData.val().length <= 4000"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber() || newData.isString()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}
