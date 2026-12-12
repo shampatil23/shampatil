@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import { ArrowUpRight, Download, Mail } from 'lucide-react';
-import { usePageMeta } from '../hooks/usePageMeta';
+import {
+  buildAbsoluteUrl,
+  buildBreadcrumbJsonLd,
+  usePageMeta,
+} from '../hooks/usePageMeta';
 import { useProfileData, useSocialLinksData } from '../hooks/usePortfolioData';
 import { ContactForm } from '../components/contact/ContactForm';
 import { ResumeModal } from '../components/common/ResumeModal';
@@ -8,9 +12,30 @@ import { Reveal } from '../components/common/Reveal';
 
 export default function Contact() {
   usePageMeta({
-    title: 'Contact — Sham Patil',
+    title: 'Contact — Sham Patil | Software Engineer & AI/Android Developer',
     description:
       'Connect with Sham Patil for software engineering internships, AI projects, freelance builds, or technical collaborations.',
+    image: '/shamimg.png',
+    imageAlt: 'Contact Sham Patil — Software Engineer & App Developer',
+    keywords:
+      'Contact Sham Patil, Hire Android Developer, Hire AI Engineer, Software Engineering Intern Pune, Freelance Developer',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'ContactPage',
+          url: buildAbsoluteUrl('/contact'),
+          name: 'Contact — Sham Patil',
+          description:
+            'Connect with Sham Patil for software engineering internships, AI projects, and collaborations.',
+          mainEntity: { '@id': `${buildAbsoluteUrl('/')}#person` },
+        },
+        buildBreadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Contact', path: '/contact' },
+        ]),
+      ],
+    },
   });
 
   const { data: profile } = useProfileData();

@@ -1,12 +1,43 @@
 import { useEffect } from 'react';
 
+export const SITE_URL = 'https://shampatil.vercel.app';
+export const DEFAULT_OG_IMAGE = '/safewani.png';
+export const DEFAULT_OG_IMAGE_ALT =
+  'Sham Patil Portfolio — Featured AI and Full-Stack Software Projects';
+export const DEFAULT_KEYWORDS =
+  'Sham Patil, Software Engineer, Android Developer, AI Developer, RAG, Java, Python, TypeScript, Flutter, Shloki.in, SurakshaVaani, ArcWell AI, Digital Language Lab, SKNCOE Pune, Hackathon Winner';
+
 export interface PageMetaOptions {
   title: string;
   description: string;
   image?: string;
+  imageAlt?: string;
+  keywords?: string;
   type?: 'website' | 'article' | 'profile';
   noindex?: boolean;
   jsonLd?: Record<string, unknown> | null;
+}
+
+export function buildAbsoluteUrl(pathOrUrl: string): string {
+  if (pathOrUrl.startsWith('http://') || pathOrUrl.startsWith('https://')) {
+    return pathOrUrl;
+  }
+  const normalized = pathOrUrl.startsWith('/') ? pathOrUrl : `/${pathOrUrl}`;
+  return `${SITE_URL}${normalized}`;
+}
+
+export function buildBreadcrumbJsonLd(
+  items: Array<{ name: string; path: string }>
+): Record<string, unknown> {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: buildAbsoluteUrl(item.path),
+    })),
+  };
 }
 
 function setMetaTag(
@@ -27,7 +58,9 @@ function setMetaTag(
 export function usePageMeta({
   title,
   description,
-  image = '/safewani.png',
+  image = DEFAULT_OG_IMAGE,
+  imageAlt = DEFAULT_OG_IMAGE_ALT,
+  keywords = DEFAULT_KEYWORDS,
   type = 'website',
   noindex = false,
   jsonLd = null,
@@ -37,25 +70,33 @@ export function usePageMeta({
   useEffect(() => {
     document.title = title;
 
-    const canonicalUrl = window.location.origin + window.location.pathname;
-    const absoluteImageUrl =
-      image.startsWith('http://') || image.startsWith('https://')
-        ? image
-        : `${window.location.origin}${image.startsWith('/') ? image : `/${image}`}`;
+    const rawPath = window.location.pathname || '/';
+    const normalizedPath =
+      rawPath === '/' ? '/' : rawPath.replace(/\/+$/, '') || '/';
+    const canonicalUrl = `${SITE_URL}${normalizedPath}`;
+    const absoluteImageUrl = buildAbsoluteUrl(image);
 
     // Core SEO tags
     setMetaTag('meta[name="description"]', 'name', 'description', description);
+    setMetaTag('meta[name="keywords"]', 'name', 'keywords', keywords);
     setMetaTag(
       'meta[name="robots"]',
       'name',
       'robots',
       noindex
         ? 'noindex, nofollow'
-        : 'index, follow, max-image-preview:large, max-snippet:-1'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
     );
 
     // OpenGraph tags
     setMetaTag('meta[property="og:type"]', 'property', 'og:type', type);
+    setMetaTag('meta[property="og:locale"]', 'property', 'og:locale', 'en_US');
+    setMetaTag(
+      'meta[property="og:site_name"]',
+      'property',
+      'og:site_name',
+      'Sham Patil'
+    );
     setMetaTag('meta[property="og:title"]', 'property', 'og:title', title);
     setMetaTag(
       'meta[property="og:description"]',
@@ -70,6 +111,18 @@ export function usePageMeta({
       'og:image',
       absoluteImageUrl
     );
+    setMetaTag(
+      'meta[property="og:image:secure_url"]',
+      'property',
+      'og:image:secure_url',
+      absoluteImageUrl
+    );
+    setMetaTag(
+      'meta[property="og:image:alt"]',
+      'property',
+      'og:image:alt',
+      imageAlt
+    );
 
     // Twitter / X Card tags
     setMetaTag(
@@ -78,6 +131,7 @@ export function usePageMeta({
       'twitter:card',
       'summary_large_image'
     );
+    setMetaTag('meta[name="twitter:url"]', 'name', 'twitter:url', canonicalUrl);
     setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', title);
     setMetaTag(
       'meta[name="twitter:description"]',
@@ -90,6 +144,12 @@ export function usePageMeta({
       'name',
       'twitter:image',
       absoluteImageUrl
+    );
+    setMetaTag(
+      'meta[name="twitter:image:alt"]',
+      'name',
+      'twitter:image:alt',
+      imageAlt
     );
 
     // Canonical URL
@@ -105,7 +165,7 @@ export function usePageMeta({
 
     // Optional per-route JSON-LD structured data
     const existingScript = document.getElementById('route-jsonld');
-    if (jsonLdString) {
+    if (jsonLdString && !noindex) {
       const script =
         existingScript instanceof HTMLScriptElement
           ? existingScript
@@ -119,5 +179,14 @@ export function usePageMeta({
     } else if (existingScript) {
       existingScript.remove();
     }
-  }, [title, description, image, type, noindex, jsonLdString]);
+  }, [
+    title,
+    description,
+    image,
+    imageAlt,
+    keywords,
+    type,
+    noindex,
+    jsonLdString,
+  ]);
 }

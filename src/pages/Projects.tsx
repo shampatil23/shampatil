@@ -1,6 +1,10 @@
 import { useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
-import { usePageMeta } from '../hooks/usePageMeta';
+import {
+  buildAbsoluteUrl,
+  buildBreadcrumbJsonLd,
+  usePageMeta,
+} from '../hooks/usePageMeta';
 import { useProjectsData } from '../hooks/usePortfolioData';
 import { ProjectCard } from '../components/projects/ProjectCard';
 import { Reveal } from '../components/common/Reveal';
@@ -13,15 +17,44 @@ const CATEGORIES = [
 ] as const;
 
 export default function Projects() {
-  usePageMeta({
-    title: 'Projects — Sham Patil',
-    description:
-      'Explore Android, AI, SaaS, startup, and client software built by Sham Patil including SurakshaVaani, ArcWell AI, Digital Language Lab, Shloki.in, and HireCoders.',
-  });
-
   const { data: projects, loading, error, retry } = useProjectsData();
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [query, setQuery] = useState('');
+
+  usePageMeta({
+    title: 'Projects & Case Studies — Sham Patil',
+    description:
+      'Explore Android, AI, SaaS, startup, and client software built by Sham Patil including SurakshaVaani, ArcWell AI, Digital Language Lab, Shloki.in, and HireCoders.',
+    image: '/safewani.png',
+    imageAlt: 'Sham Patil Software Projects & Case Studies Showcase',
+    keywords:
+      'Sham Patil Projects, SurakshaVaani, ArcWell AI, Digital Language Lab, Shloki.in, HireCoders, Android AI Projects, Full Stack Case Studies',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'CollectionPage',
+          url: buildAbsoluteUrl('/projects'),
+          name: 'Projects & Case Studies — Sham Patil',
+          description:
+            'AI systems, independent products, and client deliverables engineered by Sham Patil.',
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: projects.map((project, index) => ({
+              '@type': 'ListItem',
+              position: index + 1,
+              name: project.name,
+              url: buildAbsoluteUrl(`/projects/${project.slug}`),
+            })),
+          },
+        },
+        buildBreadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Projects', path: '/projects' },
+        ]),
+      ],
+    },
+  });
 
   const filteredProjects = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -127,13 +160,18 @@ export default function Projects() {
         </div>
 
         {filteredProjects.length > 0 ? (
-          <div className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {filteredProjects.map((project, idx) => (
-              <Reveal key={project.id} delay={idx * 0.04}>
-                <ProjectCard project={project} showTechStack />
-              </Reveal>
-            ))}
-          </div>
+          <section aria-labelledby="projects-grid-heading">
+            <h2 id="projects-grid-heading" className="sr-only">
+              Project Case Studies
+            </h2>
+            <div className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+              {filteredProjects.map((project, idx) => (
+                <Reveal key={project.id} delay={idx * 0.04}>
+                  <ProjectCard project={project} showTechStack />
+                </Reveal>
+              ))}
+            </div>
+          </section>
         ) : (
           <div className="mt-12 rounded-2xl border border-[#E4E4E7] bg-white p-12 text-center">
             <p className="text-base font-semibold text-[#0A0A0A]">

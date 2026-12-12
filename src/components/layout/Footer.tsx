@@ -98,6 +98,7 @@ export function Footer() {
           <div className="flex items-center gap-5">
             <Link
               to="/admin"
+              rel="nofollow"
               className="font-medium text-[#71717A] transition-colors hover:text-[#0A0A0A]"
             >
               Admin

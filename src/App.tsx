@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { Layout } from './components/layout/Layout';
+import { usePageMeta } from './hooks/usePageMeta';
 
 const Home = lazy(() => import('./pages/Home'));
 const Projects = lazy(() => import('./pages/Projects'));
@@ -25,6 +26,13 @@ function RouteFallback() {
 }
 
 function NotFoundPage() {
+  usePageMeta({
+    title: '404 — Page Not Found | Sham Patil',
+    description:
+      'The requested route does not exist on Sham Patil’s developer portfolio.',
+    noindex: true,
+  });
+
   return (
     <div className="mx-auto max-w-[900px] px-6 py-28 text-center">
       <p className="font-mono text-xs text-[#71717A] tabular-nums">404</p>

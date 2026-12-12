@@ -1,0 +1,17 @@
+{
+  "name": "Sham Patil — Software Engineer & Android/AI Developer",
+  "short_name": "Sham Patil",
+  "description": "Portfolio of Sham Patil, Software Engineer, 13x Hackathon Winner, and Founder of Shloki.in.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFAFA",
+  "theme_color": "#0A0A0A",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

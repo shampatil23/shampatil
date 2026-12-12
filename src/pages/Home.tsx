@@ -23,6 +23,9 @@ export default function Home() {
     description:
       'Portfolio of Sham Patil, Software Engineer, 13× Hackathon Winner, and Founder of Shloki.in. Explore Android, AI, RAG, and full-stack projects & case studies.',
     image: '/safewani.png',
+    imageAlt:
+      'Sham Patil Portfolio — Featured AI, Android, and Full-Stack Software Projects',
+    type: 'profile',
   });
 
   const { data: profile } = useProfileData();

@@ -16,6 +16,7 @@ export function ProjectCard({
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E4E4E7] bg-white transition-all duration-300 hover:border-[#0A0A0A]/30 hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)]">
       <Link
         to={`/projects/${project.slug}`}
+        aria-label={`View ${project.name} case study`}
         className="block aspect-[16/10] w-full overflow-hidden border-b border-[#E4E4E7]"
       >
         <MediaImage

@@ -6,6 +6,8 @@
     <meta name="google-site-verification" content="ntnYQsOOoZQaHfNSuZsuZtpHztQwzFGCrti4715POIM" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href="https://shampatil.vercel.app/" />
     <title>Sham Patil — Software Engineer &amp; Android/AI Developer</title>
     <meta
       name="description"
@@ -21,11 +23,14 @@
       content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     />
     <meta name="theme-color" content="#0A0A0A" />
+    <meta name="application-name" content="Sham Patil" />
+    <meta name="apple-mobile-web-app-title" content="Sham Patil" />
 
     <!-- OpenGraph Social Card Metadata -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Sham Patil" />
+    <meta property="og:url" content="https://shampatil.vercel.app/" />
     <meta
       property="og:title"
       content="Sham Patil — Software Engineer &amp; Android/AI Developer"
@@ -34,7 +39,8 @@
       property="og:description"
       content="13× Hackathon Winner, IIT Madras i.Hub Summit Finalist, and Founder of Shloki.in (20,000+ users). Explore Android, AI, RAG, and full-stack software projects."
     />
-    <meta property="og:image" content="/safewani.png" />
+    <meta property="og:image" content="https://shampatil.vercel.app/safewani.png" />
+    <meta property="og:image:secure_url" content="https://shampatil.vercel.app/safewani.png" />
     <meta
       property="og:image:alt"
       content="Sham Patil Portfolio — Featured AI and Full-Stack Software Projects"
@@ -42,6 +48,7 @@
 
     <!-- Twitter / X Social Card Metadata -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://shampatil.vercel.app/" />
     <meta
       name="twitter:title"
       content="Sham Patil — Software Engineer &amp; Android/AI Developer"
@@ -50,7 +57,7 @@
       name="twitter:description"
       content="13× Hackathon Winner, IIT Madras i.Hub Summit Finalist, and Founder of Shloki.in (20,000+ users). Explore Android, AI, and full-stack software projects."
     />
-    <meta name="twitter:image" content="/safewani.png" />
+    <meta name="twitter:image" content="https://shampatil.vercel.app/safewani.png" />
     <meta
       name="twitter:image:alt"
       content="Sham Patil Portfolio — Featured AI and Full-Stack Software Projects"
@@ -71,13 +78,14 @@
         "@graph": [
           {
             "@type": "Person",
-            "@id": "#sham-patil",
+            "@id": "https://shampatil.vercel.app/#person",
             "name": "Sham Patil",
             "jobTitle": "Software Engineer & App Developer",
             "description": "Computer Engineering student at SKNCOE Pune, Android & AI app developer, 13x hackathon winner, IIT Madras i.Hub Summit finalist, and Founder of Shloki.in (20,000+ users).",
             "email": "mailto:shampatil7275@gmail.com",
             "telephone": "+91-9529811731",
-            "url": "https://shampatil23.github.io/",
+            "url": "https://shampatil.vercel.app/",
+            "image": "https://shampatil.vercel.app/shamimg.png",
             "address": {
               "@type": "PostalAddress",
               "addressLocality": "Pune",
@@ -95,6 +103,7 @@
               }
             ],
             "sameAs": [
+              "https://shampatil.vercel.app/",
               "https://linkedin.com/in/sham-patil-450639333",
               "https://github.com/shampatil23",
               "https://shampatil23.github.io/",
@@ -125,12 +134,25 @@
           },
           {
             "@type": "WebSite",
-            "@id": "#website",
+            "@id": "https://shampatil.vercel.app/#website",
+            "url": "https://shampatil.vercel.app/",
             "name": "Sham Patil Portfolio",
             "description": "Personal software engineering portfolio of Sham Patil featuring Android, AI, RAG, IoT, and full-stack projects.",
             "inLanguage": "en",
-            "author": {
-              "@id": "#sham-patil"
+            "publisher": {
+              "@id": "https://shampatil.vercel.app/#person"
+            }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://shampatil.vercel.app/#profilepage",
+            "url": "https://shampatil.vercel.app/",
+            "name": "Sham Patil — Software Engineer & Android/AI Developer",
+            "isPartOf": {
+              "@id": "https://shampatil.vercel.app/#website"
+            },
+            "mainEntity": {
+              "@id": "https://shampatil.vercel.app/#person"
             }
           },
           {
@@ -143,8 +165,9 @@
                 "name": "SurakshaVaani – AI Women Safety Platform",
                 "applicationCategory": "SecurityApplication",
                 "operatingSystem": "Android, Web",
-                "url": "https://safevani.vercel.app/",
-                "author": { "@id": "#sham-patil" }
+                "url": "https://shampatil.vercel.app/projects/surakshavaani",
+                "sameAs": "https://safevani.vercel.app/",
+                "author": { "@id": "https://shampatil.vercel.app/#person" }
               },
               {
                 "@type": "SoftwareApplication",
@@ -152,8 +175,9 @@
                 "name": "ArcWell AI – Automated Layout Designer",
                 "applicationCategory": "DesignApplication",
                 "operatingSystem": "Android",
-                "url": "https://shampatil23.github.io/arcwell-ai-/",
-                "author": { "@id": "#sham-patil" }
+                "url": "https://shampatil.vercel.app/projects/arcwell-ai",
+                "sameAs": "https://shampatil23.github.io/arcwell-ai-/",
+                "author": { "@id": "https://shampatil.vercel.app/#person" }
               },
               {
                 "@type": "SoftwareApplication",
@@ -161,8 +185,9 @@
                 "name": "Digital Language Lab – EdTech SaaS Application",
                 "applicationCategory": "EducationalApplication",
                 "operatingSystem": "Web",
-                "url": "https://digital-language-lab-ai.vercel.app/home",
-                "author": { "@id": "#sham-patil" }
+                "url": "https://shampatil.vercel.app/projects/digital-language-lab",
+                "sameAs": "https://digital-language-lab-ai.vercel.app/home",
+                "author": { "@id": "https://shampatil.vercel.app/#person" }
               },
               {
                 "@type": "WebApplication",
@@ -170,8 +195,9 @@
                 "name": "Shloki.in – Learning Platform",
                 "applicationCategory": "EducationalApplication",
                 "operatingSystem": "All",
-                "url": "https://shloki.in/",
-                "author": { "@id": "#sham-patil" }
+                "url": "https://shampatil.vercel.app/projects/shloki",
+                "sameAs": "https://shloki.in/",
+                "author": { "@id": "https://shampatil.vercel.app/#person" }
               }
             ]
           }

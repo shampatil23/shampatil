@@ -1,4 +1,8 @@
-import { usePageMeta } from '../hooks/usePageMeta';
+import {
+  buildAbsoluteUrl,
+  buildBreadcrumbJsonLd,
+  usePageMeta,
+} from '../hooks/usePageMeta';
 import { useBlogsData } from '../hooks/usePortfolioData';
 import { FeaturedBlogCard } from '../components/blogs/FeaturedBlogCard';
 import { Reveal } from '../components/common/Reveal';
@@ -9,6 +13,30 @@ export default function Blogs() {
     description:
       'In-depth engineering blog on Building SurakshaVaani: Voice-Emotion AI trained on 10,000+ Kaggle samples, Firebase Cloud Functions, Twilio SMS, and ESP32-S3 hardware.',
     image: '/safewani.png',
+    imageAlt: 'Building SurakshaVaani engineering blog cover',
+    keywords:
+      'Sham Patil Blog, SurakshaVaani Engineering Blog, Voice Emotion AI, ESP32-S3 SOS, Firebase Cloud Functions, Twilio SMS Alert',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Blog',
+          url: buildAbsoluteUrl('/blogs'),
+          name: 'Blog & Engineering Notes — Sham Patil',
+          description:
+            'Technical write-ups on AI, Android, RAG, and IoT systems by Sham Patil.',
+          author: {
+            '@type': 'Person',
+            '@id': `${buildAbsoluteUrl('/')}#person`,
+            name: 'Sham Patil',
+          },
+        },
+        buildBreadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Blogs', path: '/blogs' },
+        ]),
+      ],
+    },
   });
 
   const { data: articles, error, retry } = useBlogsData();

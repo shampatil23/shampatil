@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { usePageMeta } from '../hooks/usePageMeta';
+import {
+  buildAbsoluteUrl,
+  buildBreadcrumbJsonLd,
+  usePageMeta,
+} from '../hooks/usePageMeta';
 import { useHighlightsData } from '../hooks/usePortfolioData';
 import type { HighlightCategory, HighlightItem } from '../types/portfolio';
 import { HighlightCard } from '../components/highlights/HighlightCard';
@@ -22,6 +26,26 @@ export default function Highlights() {
     title: 'Highlights & Achievements — Sham Patil',
     description:
       'Hackathon wins, IIT Madras i.Hub Summit Finalist milestone, Shloki.in founder journey, and technical achievements of Sham Patil.',
+    image: '/iitnagpurwinner.jpeg',
+    imageAlt: 'Sham Patil Hackathon Victory at IIIT Nagpur',
+    keywords:
+      'Sham Patil Achievements, 13x Hackathon Winner, IIIT Nagpur Winner, IIT Madras i.Hub Summit Finalist, Shloki.in Founder',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'CollectionPage',
+          url: buildAbsoluteUrl('/highlights'),
+          name: 'Highlights & Achievements — Sham Patil',
+          description:
+            'Hackathon victories, national summit showcases, product launches, and engineering milestones of Sham Patil.',
+        },
+        buildBreadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Highlights', path: '/highlights' },
+        ]),
+      ],
+    },
   });
 
   const { data: highlights, error, retry } = useHighlightsData();

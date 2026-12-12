@@ -31,6 +31,7 @@ export function FeaturedBlogCard({
   const mediaBlock = (
     <Link
       to={`/blogs/${article.slug}`}
+      aria-label={`Read ${article.title}`}
       className={`relative block w-full overflow-hidden bg-[#F4F4F5] ${
         isPortrait
           ? 'h-[240px] border-b border-[#E4E4E7] sm:h-[280px] lg:col-span-4 lg:h-full lg:min-h-[290px] lg:border-b-0 lg:border-r'

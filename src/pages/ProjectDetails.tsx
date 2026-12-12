@@ -1,6 +1,10 @@
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
-import { usePageMeta } from '../hooks/usePageMeta';
+import {
+  buildAbsoluteUrl,
+  buildBreadcrumbJsonLd,
+  usePageMeta,
+} from '../hooks/usePageMeta';
 import { useProjectDetail, useProjectsData } from '../hooks/usePortfolioData';
 import { MediaImage } from '../components/common/MediaImage';
 import { Reveal } from '../components/common/Reveal';
@@ -10,6 +14,9 @@ export default function ProjectDetails() {
   const { data: project, loading } = useProjectDetail(slug);
   const { data: allProjects } = useProjectsData();
 
+  const coverImage =
+    project?.coverMedia.fallbackSrc || '/safewani.png';
+
   usePageMeta({
     title: project
       ? `${project.name} — Case Study · Sham Patil`
@@ -17,6 +24,41 @@ export default function ProjectDetails() {
     description:
       project?.shortDescription ||
       'Software engineering project case study by Sham Patil.',
+    image: coverImage,
+    imageAlt: project?.coverMedia.alt || `${project?.name || 'Project'} preview`,
+    keywords: project
+      ? `${project.name}, ${project.category}, ${project.techStack.join(', ')}, Sham Patil`
+      : undefined,
+    noindex: !loading && !project,
+    jsonLd: project
+      ? {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'SoftwareApplication',
+              name: project.name,
+              description: project.shortDescription,
+              applicationCategory: project.category,
+              operatingSystem: 'Android, Web',
+              url: buildAbsoluteUrl(`/projects/${project.slug}`),
+              image: buildAbsoluteUrl(coverImage),
+              ...(project.liveDemoUrl ? { sameAs: project.liveDemoUrl } : {}),
+              ...(project.githubUrl ? { codeRepository: project.githubUrl } : {}),
+              keywords: project.techStack.join(', '),
+              author: {
+                '@type': 'Person',
+                '@id': `${buildAbsoluteUrl('/')}#person`,
+                name: 'Sham Patil',
+              },
+            },
+            buildBreadcrumbJsonLd([
+              { name: 'Home', path: '/' },
+              { name: 'Projects', path: '/projects' },
+              { name: project.name, path: `/projects/${project.slug}` },
+            ]),
+          ],
+        }
+      : null,
   });
 
   if (!loading && !project) {

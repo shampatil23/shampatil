@@ -7,7 +7,11 @@ import {
   ExternalLink,
   Github,
 } from 'lucide-react';
-import { usePageMeta } from '../hooks/usePageMeta';
+import {
+  buildAbsoluteUrl,
+  buildBreadcrumbJsonLd,
+  usePageMeta,
+} from '../hooks/usePageMeta';
 import { useBlogDetail } from '../hooks/usePortfolioData';
 import { resolveMediaSource } from '../lib/cloudinary';
 
@@ -18,6 +22,8 @@ export default function BlogDetails() {
     article?.coverMedia.aspectRatio === '3:4'
   );
 
+  const blogImage = article?.coverMedia.fallbackSrc || '/safewani.png';
+
   usePageMeta({
     title: article
       ? `${article.title} — Sham Patil`
@@ -25,20 +31,46 @@ export default function BlogDetails() {
     description:
       article?.excerpt ||
       'Technical notes and project breakdowns by Sham Patil.',
-    image: article?.coverMedia.fallbackSrc || '/safewani.png',
+    image: blogImage,
+    imageAlt: article?.coverMedia.alt || article?.title || 'Sham Patil Blog',
+    keywords: article?.techStack?.length
+      ? `${article.techStack.join(', ')}, Sham Patil, Engineering Blog`
+      : undefined,
     type: 'article',
+    noindex: !loading && !article,
     jsonLd: article
       ? {
           '@context': 'https://schema.org',
-          '@type': 'BlogPosting',
-          headline: article.title,
-          description: article.excerpt,
-          author: {
-            '@type': 'Person',
-            name: 'Sham Patil',
-          },
-          datePublished: article.publishedDate || '2025-11-01',
-          articleSection: article.category,
+          '@graph': [
+            {
+              '@type': 'BlogPosting',
+              headline: article.title,
+              description: article.excerpt,
+              url: buildAbsoluteUrl(`/blogs/${article.slug}`),
+              mainEntityOfPage: buildAbsoluteUrl(`/blogs/${article.slug}`),
+              image: buildAbsoluteUrl(blogImage),
+              author: {
+                '@type': 'Person',
+                '@id': `${buildAbsoluteUrl('/')}#person`,
+                name: 'Sham Patil',
+              },
+              publisher: {
+                '@type': 'Person',
+                '@id': `${buildAbsoluteUrl('/')}#person`,
+                name: 'Sham Patil',
+              },
+              datePublished: article.publishedDate || '2025-11-01',
+              articleSection: article.category,
+              ...(article.techStack?.length
+                ? { keywords: article.techStack.join(', ') }
+                : {}),
+            },
+            buildBreadcrumbJsonLd([
+              { name: 'Home', path: '/' },
+              { name: 'Blogs', path: '/blogs' },
+              { name: article.title, path: `/blogs/${article.slug}` },
+            ]),
+          ],
         }
       : null,
   });

@@ -1,5 +1,9 @@
 import { useMemo, useState } from 'react';
-import { usePageMeta } from '../hooks/usePageMeta';
+import {
+  buildAbsoluteUrl,
+  buildBreadcrumbJsonLd,
+  usePageMeta,
+} from '../hooks/usePageMeta';
 import { useGalleryData } from '../hooks/usePortfolioData';
 import { GalleryLightbox } from '../components/gallery/GalleryLightbox';
 import { resolveMediaSource } from '../lib/cloudinary';
@@ -10,16 +14,29 @@ export default function Gallery() {
     description:
       'Visual gallery of Sham Patil — 13× Hackathon Winner moments, IIT Madras i.Hub Summit, SKN IEEE TECHMYST, JSPM RSCOE, and production app showcases.',
     image: '/iitnagpurwinner.jpeg',
+    imageAlt: 'Sham Patil Hackathon Awards & Product Visual Gallery',
+    keywords:
+      'Sham Patil Gallery, Hackathon Photos, IIT Madras i.Hub Summit, IIIT Nagpur Hackathon, SurakshaVaani Showcase',
     jsonLd: {
       '@context': 'https://schema.org',
-      '@type': 'ImageGallery',
-      name: 'Sham Patil Visual Gallery',
-      description:
-        'Hackathon wins, engineering events, and product showcase photographs by Sham Patil.',
-      author: {
-        '@type': 'Person',
-        name: 'Sham Patil',
-      },
+      '@graph': [
+        {
+          '@type': 'ImageGallery',
+          url: buildAbsoluteUrl('/gallery'),
+          name: 'Sham Patil Visual Gallery',
+          description:
+            'Hackathon wins, engineering events, and product showcase photographs by Sham Patil.',
+          author: {
+            '@type': 'Person',
+            '@id': `${buildAbsoluteUrl('/')}#person`,
+            name: 'Sham Patil',
+          },
+        },
+        buildBreadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Gallery', path: '/gallery' },
+        ]),
+      ],
     },
   });
 

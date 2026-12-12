@@ -1,7 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Download } from 'lucide-react';
-import { usePageMeta } from '../hooks/usePageMeta';
+import {
+  buildAbsoluteUrl,
+  buildBreadcrumbJsonLd,
+  usePageMeta,
+} from '../hooks/usePageMeta';
 import {
   useEducationData,
   useExperienceData,
@@ -15,9 +19,31 @@ import { TechIcon } from '../components/common/TechIcon';
 
 export default function About() {
   usePageMeta({
-    title: 'About — Sham Patil',
+    title: 'About — Sham Patil | Software Engineer & AI/Android Developer',
     description:
-      'Learn about Sham Patil — Computer Engineering student at SKNCOE Pune, software developer, AI enthusiast, hackathon winner, and founder of Shloki.in.',
+      'Learn about Sham Patil — Computer Engineering student at SKNCOE Pune, software developer, AI enthusiast, 13× hackathon winner, and founder of Shloki.in.',
+    image: '/shamimg.png',
+    imageAlt: 'Portrait photograph of Sham Patil, Software Engineer and App Developer',
+    keywords:
+      'About Sham Patil, SKNCOE Pune, R. C. Patel Polytechnic, Shloki.in Founder, Android Developer Pune, AI Engineer India',
+    type: 'profile',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'AboutPage',
+          url: buildAbsoluteUrl('/about'),
+          name: 'About Sham Patil',
+          description:
+            'Academic background, engineering philosophy, experience, and technical toolkit of Sham Patil.',
+          mainEntity: { '@id': `${buildAbsoluteUrl('/')}#person` },
+        },
+        buildBreadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'About', path: '/about' },
+        ]),
+      ],
+    },
   });
 
   const { data: profile } = useProfileData();
